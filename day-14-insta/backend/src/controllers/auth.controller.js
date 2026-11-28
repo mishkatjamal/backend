@@ -1,7 +1,7 @@
 const userModel = require("../models/user.model")
 const crypto = require("crypto")
 const jwt = require("jsonwebtoken")
-
+const bcrypt=require("bcryptjs")
 
 
 /* 
@@ -35,7 +35,7 @@ async function registerUserController(req,res){
     /*
     password ko has me save kare ge 
      */
-    const hash =crypto.createHash("md5").update(password).digest("hex")
+    const hash =await bcrypt.hash(password,10)
 
     /* user create hoga  */
     const user = await userModel.create({
@@ -98,9 +98,9 @@ async function loginUserController(req,res){
     }
 
     /* hash me passsword convert karke check kare ge password match karta hai ya nahi */
-    const hash =crypto.createHash("md5").update(password).digest("hex")
+    
 
-    const isPassword = hash== user.password
+    const isPassword =await bcrypt.compare(password,user.password)
 
     /* check password sahi hai ya nahi */
     if(!isPassword){
