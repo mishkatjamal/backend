@@ -19,23 +19,6 @@ async function createPostController(req,res){
   3:-user (req.cookies.token)
    */
 
-  const token = req.cookies.token
-
-  /* check karo token hai ya nahi */
-  if(!token){
-    return res.status(401).json({
-      message:"unauthorized user"
-    })
-  }
-  let decoded = null
-  try{
-    decoded =jwt.verify(token,process.env.JWT_SECRET)
-  }catch(err){
-    res.status(401).json({
-      message:"unauthorized user"
-    })
-  }
-
   /* console.log(decoded.id); */
   /* ye id bhejege */
   
@@ -53,7 +36,7 @@ async function createPostController(req,res){
 const post = await postModel.create({
   caption:req.body.caption,
   imgUrl:file.url,
-  user:decoded.id
+  user:req.user.id
 })
 
 res.status(201).json({
@@ -69,27 +52,10 @@ GET
 
 async function getPostController(req,res){
   /* token nikalo taki verify kar sake kis user ne request ki hai */
-  const token = req.cookies.token
-  /* agar token nahi mila to */
-  if(!token){
-    return res.status(401).json({
-      message:"Unauthorized token"
-    })
-  }
 
-/* token milne ke baad hum log check kare ge hmare server ne ho token bnaya hai na */
-  let decoded = null
-  
-  try {
-    decoded = jwt.verify(token,process.env.JWT_SECRET)
-  } catch (err) {
-    res.status(401).json({
-      message:"Unauthorized token"
-    })
-  }
 
   const post = await postModel.find({
-    user:decoded.id
+    user:req.user.id
   })
 
   res.status(200).json({
@@ -104,26 +70,9 @@ GET /api/post/detail/:postid   [protected]
  */
 async function getPostDetailController(req,res){
    /* token nikalo taki verify kar sake kis user ne request ki hai */
-  const token = req.cookies.token
-  /* agar token nahi mila to */
-  if(!token){
-    return res.status(401).json({
-      message:"Unauthorized token"
-    })
-  }
 
-/* token milne ke baad hum log check kare ge hmare server ne ho token bnaya hai na */
-  let decoded = null
-  
-  try {
-    decoded = jwt.verify(token,process.env.JWT_SECRET)
-  } catch (err) {
-    res.status(401).json({
-      message:"Unauthorized token"
-    })
-  }
 
-  const userId = decoded.id
+  const userId = req.user.id
   const postId = req.params.postId
 
   const post = await postModel.findById(postId)
