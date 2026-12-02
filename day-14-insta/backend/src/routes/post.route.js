@@ -11,4 +11,15 @@ POST /api/post/
 postRouter.post("/",upload.single("image"),postController.createPostController)
 
 
+/* 
+GET /api/post/ 
+ */
+postRouter.get("/",postController.getPostController)
+
+
+/* 
+GET /api/post/detail/:postid
+ */
+postRouter.get("/detail/:postId",postController.getPostDetailController)
+
 module.exports=postRouter

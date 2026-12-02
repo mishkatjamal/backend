@@ -7,8 +7,11 @@ const client = new ImageKit({
   privateKey: process.env.IMAGEKIT_PRIVATE_KEY
 });
 
+/* POST  
+/api/post/
+ */
 async function createPostController(req,res){
-  console.log(req.body,req.file);
+ /*  console.log(req.body,req.file); */
   /* 
   post create kar ne ke liye 3 cheez cahiye hogi 
   1:- caption (req.body)
@@ -59,8 +62,96 @@ post
 })
 }
 
+/* 
+GET 
+/api/post/ [protected]
+ */
+
+async function getPostController(req,res){
+  /* token nikalo taki verify kar sake kis user ne request ki hai */
+  const token = req.cookies.token
+  /* agar token nahi mila to */
+  if(!token){
+    return res.status(401).json({
+      message:"Unauthorized token"
+    })
+  }
+
+/* token milne ke baad hum log check kare ge hmare server ne ho token bnaya hai na */
+  let decoded = null
+  
+  try {
+    decoded = jwt.verify(token,process.env.JWT_SECRET)
+  } catch (err) {
+    res.status(401).json({
+      message:"Unauthorized token"
+    })
+  }
+
+  const post = await postModel.find({
+    user:decoded.id
+  })
+
+  res.status(200).json({
+    message:"post fetched successfully",
+    post
+  })
+
+}
+
+/* 
+GET /api/post/detail/:postid   [protected]
+ */
+async function getPostDetailController(req,res){
+   /* token nikalo taki verify kar sake kis user ne request ki hai */
+  const token = req.cookies.token
+  /* agar token nahi mila to */
+  if(!token){
+    return res.status(401).json({
+      message:"Unauthorized token"
+    })
+  }
+
+/* token milne ke baad hum log check kare ge hmare server ne ho token bnaya hai na */
+  let decoded = null
+  
+  try {
+    decoded = jwt.verify(token,process.env.JWT_SECRET)
+  } catch (err) {
+    res.status(401).json({
+      message:"Unauthorized token"
+    })
+  }
+
+  const userId = decoded.id
+  const postId = req.params.postId
+
+  const post = await postModel.findById(postId)
+
+  if(!post){
+    return res.status(404).json({
+      message:"page not found"
+    })
+  }
+
+  const isValid = post.user.toString() === userId
+
+  if(!isValid){
+    return res.status(403).json({
+      message:"Forbidden content"
+    })
+  }
+  
+  res.status(200).json({
+    message:"Post fetched successfully",
+    post
+  })
+
+}
 
 
 module.exports = {
     createPostController,
+    getPostController,
+    getPostDetailController
 }
