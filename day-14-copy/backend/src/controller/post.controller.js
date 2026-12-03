@@ -14,25 +14,7 @@ POST /api/post/
 async function createPostController(req,res){
     /* console.log(req.body,req.file); */
 
-    /* token  */
-
-    const token = req.cookies.token
-    if(!token){
-      return res.status(401).json({
-        message:"unauthorized token"
-      })
-    }
-
-    let decoded = null
-
-    try {
-      decoded = jwt.verify(token,process.env.JWT_SECRET)
-    } catch (err) {
-      return res.status(401).json({
-        message:"unauthorized user"
-      })
-    }
-
+  
     
     /* image kit me bhej do */
     const file =await client.files.upload({
@@ -46,7 +28,7 @@ async function createPostController(req,res){
 const post = await postModel.create({
   caption:req.body.caption,
   imgUrl:file.url,
-  user:decoded.id
+  user:req.user.id
 })
 
 res.status(201).json({
@@ -61,27 +43,11 @@ res.status(201).json({
 GET /api/post 
  */
 async function getPostController(req,res){
-  const token = req.cookies.token
-  if(!token){
-    return res.status(401).json({
-      message:"Unauthorized user"
-    })
-  }
-
-  /* decode kare ge  */
-  let decoded = null
-
-  try {
-    decoded = jwt.verify(token,process.env.JWT_SECRET)
-  } catch (err) {
-    return res.status(401).json({
-      message:"Unauthorized user"
-    })
-  }
+ 
 
   /* find kare gepost hai ya nahi user ke pass */
   const post = await postModel.find({
-    user:decoded.id
+    user:req.user.id
   })
 
   if(!post){
@@ -100,25 +66,8 @@ async function getPostController(req,res){
 GET /api/post/details/:postId
  */
 async function getPostDetailController(req,res){
-   const token = req.cookies.token
-  if(!token){
-    return res.status(401).json({
-      message:"Unauthorized user"
-    })
-  }
-
-  /* decode kare ge  */
-  let decoded = null
-
-  try {
-    decoded = jwt.verify(token,process.env.JWT_SECRET)
-  } catch (err) {
-    return res.status(401).json({
-      message:"Unauthorized user"
-    })
-  }
-
-  let userId = decoded.id
+  
+  let userId = req.user.id
   let postId = req.params.postId
 
   const post = await postModel.findById(postId)

@@ -3,21 +3,23 @@ const postRouter = express.Router()
 const postController = require("../controller/post.controller")
 const multer = require("multer")
 const upload = multer({storage:multer.memoryStorage()})
+const authMiddleware = require("../middlewares/auth.middleware")
+
 
 /* to create post
 POST /api/post/
  */
-postRouter.post("/",upload.single("image"),postController.createPostController)
+postRouter.post("/",upload.single("image"),authMiddleware,postController.createPostController)
 
 /* to get all user post  [protected]
 GET /api/post/
  */
-postRouter.get("/",postController.getPostController)
+postRouter.get("/",authMiddleware,postController.getPostController)
 
 /* to get specific post [protected]
 GET /api/post/detail/:postId
  */
-postRouter.get("/detail/:postId",postController.getPostDetailController)
+postRouter.get("/detail/:postId",authMiddleware,postController.getPostDetailController)
 
 
 module.exports=postRouter

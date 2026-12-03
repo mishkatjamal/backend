@@ -16,3 +16,5 @@ const followSchema = new mongoose.Schema({
 })
 
 const followModel = mongoose.model("follow",followSchema)
+
+module.exports =followModel
