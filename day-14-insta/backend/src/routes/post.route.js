@@ -1,5 +1,6 @@
 const express=require("express")
 const postRouter = express.Router()
+
 const postController = require("../controllers/post.controller")
 const postModel = require("../models/post.model")
 const multer = require("multer")

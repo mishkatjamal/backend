@@ -52,7 +52,8 @@ async function registerUserController(req,res){
         1:- user ka data ho
         2:-unique ho
          */
-        id:user._id
+        id:user._id,
+        username:user.username
     },
     process.env.JWT_SECRET,{expiresIn:"1d"}
 )
@@ -111,7 +112,8 @@ async function loginUserController(req,res){
 
     /* agar sab sahi hai to token dedo */
     const token = jwt.sign({
-        id:user._id
+        id:user._id,
+        username:user.username
     },
     process.env.JWT_SECRET,{expiresIn:"1d"}
 )
