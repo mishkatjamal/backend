@@ -38,7 +38,8 @@ async function registerUserController(req,res){
 
     /* token create kar ke set kardo cookies me */
     const token =jwt.sign({
-        id:user._id
+        id:user._id,
+        username:user.username
     },
     process.env.JWT_SECRET,{expiresIn:"1d"}
 )
@@ -87,7 +88,8 @@ async function loginUserController(req,res){
 
     /* token create karo agar sab sahi hai to */
     const token =jwt.sign({
-        id:user._id
+        id:user._id,
+        username:user.username
     },
     process.env.JWT_SECRET,
     {expiresIn:"1d"}
@@ -97,7 +99,7 @@ async function loginUserController(req,res){
 res.cookie("token",token)
 
 res.status(200).json({
-    message:"user register successfully",
+    message:"user login successfully",
     user:{
         username:user.username,
         email:user.email
