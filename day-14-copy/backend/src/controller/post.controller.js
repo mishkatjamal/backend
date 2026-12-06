@@ -2,6 +2,9 @@ const postModel = require("../models/post.model")
 const ImageKit = require("@imagekit/nodejs")
 const {toFile} = require("@imagekit/nodejs")
 const jwt = require("jsonwebtoken")
+const likeModel = require("../models/like.model")
+const { post } = require("../routes/post.route")
+
 
 /* imagekit key pass karo */
 const client = new ImageKit({
@@ -91,8 +94,52 @@ async function getPostDetailController(req,res){
 }
 
 
+/* 
+@route /api/post/like/:postId
+@description to like a post
+ */
+async function likePostController(req,res){
+  const username = req.user.username
+  const postId = req.params.postId
+
+  /* @check is post exists
+   */
+  const isPost = await postModel.findById(postId)
+  if(!isPost){
+    return res.status(404).json({
+      message:"post not found"
+    })
+  }
+
+  /*@check 
+   */
+  const isLike = await likeModel.findOne({
+      post:postId,
+    user:username
+  })
+  if(isLike){
+    return res.status(401).json({
+      message:"Already like a post"
+    })
+  }
+
+  /*@success  
+   */
+  const like = await likeModel.create({
+    post:postId,
+    user:username
+  })
+
+  res.status(200).json({
+    message:"Post like successfully",
+    like
+  })
+}
+
+
 module.exports ={
     createPostController,
     getPostController,
-    getPostDetailController
+    getPostDetailController,
+    likePostController
 }

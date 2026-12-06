@@ -22,4 +22,10 @@ GET /api/post/detail/:postId
 postRouter.get("/detail/:postId",authMiddleware,postController.getPostDetailController)
 
 
+/*
+@route POST /api/post/like/:postId
+@description like a post
+ */
+postRouter.post("/like/:postId",authMiddleware,postController.likePostController)
+
 module.exports=postRouter
