@@ -1,17 +1,15 @@
-const mongoose = require("mongoose")
-
+const mongoose =require("mongoose")
 
 const likeSchema = new mongoose.Schema({
     post:{
-    type:mongoose.Schema.Types.ObjectId,
-    ref:"posts",
-    required:[true,"post is required"]
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"posts",
+        required:[true ,"postId is required to like a post"]
     },
     user:{
         type:String,
         required:[true,"user is required"]
     }
-
 },{
     timestamps:true
 })

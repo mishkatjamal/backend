@@ -1,4 +1,4 @@
-const mongoose=require("mongoose")
+const mongoose = require("mongoose")
 
 const followSchema = new mongoose.Schema({
     follower:{
@@ -8,11 +8,6 @@ const followSchema = new mongoose.Schema({
     followee:{
         type:String,
         required:[true,"followee is required"]
-    },
-     status:{
-        type:String,
-        enum:["pending","accepted","rejected"],
-        default:"pending"
     }
 },{
     timestamps:true
@@ -20,6 +15,6 @@ const followSchema = new mongoose.Schema({
 
 followSchema.index({followee:1,follower:1},{unique:true})
 
-const followModel = mongoose.model("follow",followSchema)
+const followModel = mongoose.model("follows",followSchema)
 
-module.exports =followModel
+module.exports = followModel

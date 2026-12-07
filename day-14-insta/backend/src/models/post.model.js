@@ -1,4 +1,5 @@
-const mongoose = require("mongoose")
+const mongoose =require("mongoose")
+
 
 const postSchema = new mongoose.Schema({
     caption:{
@@ -7,15 +8,16 @@ const postSchema = new mongoose.Schema({
     },
     imgUrl:{
         type:String,
-        required:[true,"imageUrl is required for creating post"],
+        required:[true,"image Url is required to create post"],
     },
     user:{
-        type:mongoose.Schema.Types.ObjectId,
         ref:"users",
-        require:[true,"user id required"]
+        type:mongoose.Schema.Types.ObjectId,
+        required:[true,"user id is required"]
     }
+
 })
 
 const postModel = mongoose.model("posts",postSchema)
 
-module.exports = postModel
+module.exports= postModel

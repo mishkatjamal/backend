@@ -1,26 +1,19 @@
-const mongoose = require("mongoose")
+const mongoose=require("mongoose")
 
 const userSchema = new mongoose.Schema({
     username:{
         type:String,
-        unique:[true,"username is alredy exists try with another username"],
+        unique:[true,"username is alredy exist try another username"],
         required:true
     },
     email:{
         type:String,
-        unique:[true,"email is alredy register try with another email"],
+        unique:[true,"email is alredy exist try another email"],
         required:true
     },
     password:{
         type:String,
         required:true
-    },
-    bio:{
-        type:String
-    },
-    profileImage:{
-        type:String,
-        default:"https://ik.imagekit.io/mishkat13/default-avatar-profile-icon-social-media-user-image-gray-avatar-icon-blank-profile-silhouette-vector-illustration_561158-3467.webp"
     }
 })
 

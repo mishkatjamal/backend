@@ -1,0 +1,40 @@
+main {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .form-container {
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    h2{
+        font-size: 34px;
+    }
+    form {
+      width: 100%;
+      height: fit-content;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+
+      input,button{
+        padding: 12px 20px;
+        border-radius: 20px;
+        border: none;
+        outline: none;
+      }
+      button{
+        background-color: #c02f28;
+        color: whitesmoke;
+      }
+      
+    }
+    .toggleBtn{
+        text-decoration: none;
+        color: #c02f28;
+    }
+  }
+}

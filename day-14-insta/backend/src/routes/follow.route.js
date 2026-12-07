@@ -1,26 +1,17 @@
-const express=require("express")
+const express = require("express")
 const followRouter = express.Router()
-const followController = require("../controllers/follow.controller")
 const identifyUser = require("../middlewares/auth.middleware")
-
+const followController = require("../controller/follow.controller")
 
 /* 
-POST /api/user/follow/:username
-to follow user
+POST /api/user/follow/:username [protected]
  */
 followRouter.post("/follow/:username",identifyUser,followController.followUserController)
 
 /* 
-POST /api/user/unfollow/:username
-to unfollow user
+POST /api/user/unfollow/:username [portected]
  */
 followRouter.post("/unfollow/:username",identifyUser,followController.unfollowUserController)
 
-/*
-@routes /api/user/follow/request/:username 
-@description for request accecpted or rejected
- */
-followRouter.patch("/follow/request/:username",identifyUser,followController.respondToFollowRequestController)
 
-
-module.exports=followRouter
+module.exports = followRouter
