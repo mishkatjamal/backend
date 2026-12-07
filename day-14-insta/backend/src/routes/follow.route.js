@@ -16,5 +16,11 @@ to unfollow user
  */
 followRouter.post("/unfollow/:username",identifyUser,followController.unfollowUserController)
 
+/*
+@routes /api/user/follow/request/:username 
+@description for request accecpted or rejected
+ */
+followRouter.patch("/follow/request/:username",identifyUser,followController.respondToFollowRequestController)
+
 
 module.exports=followRouter

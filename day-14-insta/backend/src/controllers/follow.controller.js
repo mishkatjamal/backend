@@ -33,8 +33,8 @@ async function followUserController(req,res){
     })
 
     if(isAlreadyFollow){
-        return res.status(401).json({
-            message:`You already follow the ${followeeUsername}`
+        return res.status(409).json({
+            message:`Follow request already exists, status: ${isAlreadyFollow.status}`
         })
     }
 
@@ -44,7 +44,7 @@ async function followUserController(req,res){
     })
 
     res.status(201).json({
-        message:`You are now follow ${followeeUsername}`,
+        message:`Follow request sent to ${followeeUsername}`,
         followRecord
     })
     
@@ -95,7 +95,49 @@ async function unfollowUserController(req,res){
     
 }
 
+/*
+@routes PATCH /api/user/follow/request/:username 
+ */
+async function respondToFollowRequestController(req,res){
+    const followeeUsername = req.user.username
+    const followerUsername = req.params.username
+    const {status} = req.body
+
+    if(status !=="accepted" && status !== "rejected"){
+        return res.status(400).json({
+            message:"Request must be accepted or rejected"
+        })
+    }
+
+   
+    const followRecord = await followModel.findOne({
+        follower:followerUsername,
+        followee:followeeUsername
+    })
+
+
+    if(!followRecord){
+        return res.status(404).json({
+            message:"page not found"
+        })
+    }
+     if(followRecord.status !== "pending"){
+    return res.status(409).json({
+        message:`Request is already ${followRecord.status}`
+    })
+}
+    followRecord.status = status
+    await followRecord.save()
+
+    res.status(200).json({
+        message:`Request ${status}`,
+        followRecord
+    })
+
+}
+
 module.exports = {
     followUserController,
-    unfollowUserController
+    unfollowUserController,
+    respondToFollowRequestController
 }
