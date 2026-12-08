@@ -112,7 +112,50 @@ async function unfollowUserController(req,res) {
 
 }
 
+/* 
+@routes PATCH /api/user/follow/request/:username
+@description user can accept or reject the request with status 
+ 
+ */
+async function respondToRequest(req,res){
+
+    const followeeUsername = req.user.username
+    const followerUsername = req.params.username
+    const {status} = req.body
+
+    /*@check 
+     */
+    if(status !== "accepted" && status !== "rejected"){
+        return res.status(401).json({
+            message:"Request must be accepted or rejected"
+        })
+    }
+
+    const followRecord = await followModel.findOne({
+        follower:followerUsername,
+        followee:followeeUsername
+    })
+
+    /* @check */
+    if(!followRecord){
+        return res.status(404).json({
+            message:"User not found"
+        })
+    }
+
+    followRecord.status = status
+    await followRecord.save()
+    
+    res.status(200).json({
+        message:`Request ${status}`,
+        followRecord
+
+    })
+}
+
+
 module.exports = {
     followUserController,
-    unfollowUserController
+    unfollowUserController,
+    respondToRequest
 }

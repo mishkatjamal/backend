@@ -6,6 +6,7 @@ const Router = () => {
   return (
    <BrowserRouter>
    <Routes>
+    <Route path='/' element={<p>welcome to my website</p>}/>
     <Route path='/login' element={<Login/>}/>
     <Route path='/register' element={<Register/>}/>
    </Routes>

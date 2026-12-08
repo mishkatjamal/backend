@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import {data, Link} from "react-router-dom"
 import "../pages/form.scss"
-import axios from "axios"
-
+import { useAuth } from '../hooks/useAuth'
+import { useNavigate } from 'react-router-dom'
 
 const Register = () => {
   /* state variables */
@@ -10,20 +10,22 @@ const Register = () => {
   const [email, setemail] = useState("")
   const [password, setpassword] = useState("")
   /* state variables */
+  const {handleRegister,loading} = useAuth()
+  const navigate =useNavigate()
 
+  if(loading){
+    return <h1>Loading...</h1>
+  }
+  
 /* subumit handler  */
 async function submitHandler(e){
   e.preventDefault()
   
-  const response = await axios.post("http://localhost:3000/api/auth/register",{
-    username,
-    email,
-    password
-  },{withCredentials:true})
-  
-console.log(response.data);
-
- 
+  handleRegister(username,email,password)
+  .then(res=>{
+    console.log(res);
+    navigate("/")
+  })
   
 }
 /* subumit handler  */
