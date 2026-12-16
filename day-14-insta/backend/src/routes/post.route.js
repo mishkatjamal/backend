@@ -4,6 +4,7 @@ const postController = require("../controller/post.controller")
 const multer = require("multer")
 const upload = multer({storage:multer.memoryStorage()})
 const authMiddleware = require("../middlewares/auth.middleware")
+const { post } = require("../app")
 
 
 /* to create post
@@ -27,5 +28,11 @@ postRouter.get("/detail/:postId",authMiddleware,postController.getPostDetailCont
 @description like a post
  */
 postRouter.post("/like/:postId",authMiddleware,postController.likePostController)
+
+/* @routes /api/post/feed 
+@description to get all post
+*/
+
+postRouter.get("/feed",authMiddleware,postController.getAllFeeds)
 
 module.exports=postRouter

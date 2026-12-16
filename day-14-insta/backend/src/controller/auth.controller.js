@@ -68,7 +68,7 @@ async function loginUserController(req,res){
             {username},
             {email}
         ]
-    })
+    }).select("+password")
 
     /* check karege registe kiya hai ya nahi */
     if(!user){

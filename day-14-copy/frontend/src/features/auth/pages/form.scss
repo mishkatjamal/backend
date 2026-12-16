@@ -1,0 +1,48 @@
+main{
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+
+    .form-container{
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        width: 400px;
+        height: fit-content;
+        padding: 20px;
+        border: 1px solid white;
+        border-radius: 20px;
+
+        h2{
+            font-size: 34px;
+        
+        }
+
+        form{
+            display: flex;
+            width: 100%;
+            flex-direction: column;
+            gap: 10px;
+        }
+        input,button{
+            border: none;
+            outline: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+        }
+        button{
+            background-color: #cf2424;
+            color: whitesmoke;
+        }
+        
+        p{
+            a{
+                color: #cf2424;
+                text-decoration: none;
+            }
+        }
+    }
+}

@@ -136,10 +136,27 @@ async function likePostController(req,res){
   })
 }
 
+/*
+@route /api/post/feed
+@description to get all post 
+ */
+
+async function getAllFeeds(req,res){
+
+  const feed = await postModel.find().populate("user")
+  
+  res.status(200).json({
+    message:"post fetched successfully",
+    feed
+  })
+
+}
+
 
 module.exports ={
     createPostController,
     getPostController,
     getPostDetailController,
-    likePostController
+    likePostController,
+    getAllFeeds
 }
