@@ -39,7 +39,8 @@ const Post = ({user,post}) => {
 
         <div className="left-actions">
           <button aria-label="Like">
-            <i className="ri-heart-line"></i>
+           
+            {post.isLiked?<i className="ri-heart-fill" id='liked'></i>: <i className="ri-heart-line"></i>}
           </button>
 
           <button aria-label="Comment">

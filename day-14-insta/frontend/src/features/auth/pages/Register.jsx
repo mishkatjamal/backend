@@ -33,7 +33,7 @@ async function submitHandler(e){
   return (
     <main>
       <div className='form-container'>
-        <h2>Login</h2>
+        <h2>Register</h2>
         <form onSubmit={submitHandler}>
 
           <input onChange={(e)=>{
