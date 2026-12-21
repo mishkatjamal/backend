@@ -14,7 +14,7 @@ const Feed = () => {
     if(loading || !feed){
         return (<main><h1>Loading</h1></main>)
     }
-    console.log(feed);
+    /* console.log(feed); */
     
     
   return (

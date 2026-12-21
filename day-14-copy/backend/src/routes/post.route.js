@@ -28,4 +28,7 @@ postRouter.get("/detail/:postId",authMiddleware,postController.getPostDetailCont
  */
 postRouter.post("/like/:postId",authMiddleware,postController.likePostController)
 
+/* @routes /api/post/feed 
+*/
+postRouter.get("/feed",authMiddleware,postController.getAllFeed)
 module.exports=postRouter

@@ -1,7 +1,7 @@
 import { createContext, useState } from "react";
 import { login,register } from "./services/auth.api";
 
-const Authcontext = createContext()
+export const AuthContext = createContext()
 
 export function AuthProvider({children}){
     /* usestate */
@@ -39,8 +39,8 @@ export function AuthProvider({children}){
 
 
     return (
-        <Authcontext.Provider value={{loading,user,handleLogin,handleRegister}}>
+        <AuthContext.Provider value={{loading,user,handleLogin,handleRegister}}>
             {children}
-        </Authcontext.Provider>
+        </AuthContext.Provider>
     )
 }

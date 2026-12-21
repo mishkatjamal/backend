@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
-import {Link} from "react-router-dom"
+import {Link, useNavigate} from "react-router-dom"
 import "./form.scss"
+import {useAuth} from "../hooks/useAuth"
 
 const Register = () => {   
     /* use state */
@@ -9,10 +10,16 @@ const Register = () => {
     const [password, setpassword] = useState("") 
     /* use state */ 
 
+    /* use Auth */
+    const {loading,handleRegister} = useAuth()
+    const navigate = useNavigate()
+    /* use Auth */
+
     /* submit handler */
-    function submitHandler(e){
+    async function submitHandler(e){
         e.preventDefault()
-        
+        await handleRegister(username,email,password)
+        navigate("/")
     }
 return (
     <main>
