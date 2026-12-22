@@ -1,0 +1,21 @@
+.nav-main{
+    display: flex;
+    width: 100%;
+    justify-content:space-around;
+    align-items: center;
+    height: 50px;
+    z-index: 99;
+    padding-inline: 5rem;
+
+     button{
+        background-color: #c02f28;
+        color: whitesmoke;
+         padding: 12px 20px;
+        border-radius: 20px;
+        border: none;
+        outline: none;
+      }
+      button:active{
+        padding: 12px 25px;
+      }
+}

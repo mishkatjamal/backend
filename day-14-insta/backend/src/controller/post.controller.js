@@ -145,7 +145,7 @@ async function getAllFeeds(req,res){
 
   const user = req.user
 
-  const feed = await Promise.all((await postModel.find().populate("user").lean())
+  const feed = await Promise.all((await postModel.find({}).sort({_id:-1}).populate("user").lean())
   .map(async(post)=>{ 
 
     const isLiked = await likeModel.findOne({

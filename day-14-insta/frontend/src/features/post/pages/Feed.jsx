@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import Post from '../components/Post';
 import { usePost } from '../hooks/usePost';
+import Nav from '../../shared/Nav';
 
 const Feed = () => {
     const {loading,feed,post,handleFeed} = usePost()
@@ -19,7 +20,9 @@ const Feed = () => {
     
   return (
     <main>
+       <Nav/>
         <div className="post-container">
+         
           {feed.map((ele,idx)=>{
             return <Post key={idx}
              user={ele.user} post={ele}/>
