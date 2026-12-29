@@ -1,5 +1,5 @@
 import { useContext, useEffect } from "react";
-import { getFeed,createPost } from "../services/post.api";
+import { getFeed,createPost, likePost, unLikePost } from "../services/post.api";
 import { PostContext } from "../post.context";
 
 export const usePost =()=>{
@@ -22,10 +22,21 @@ export const usePost =()=>{
         setloading(false)
     }
 
+    const handleLike = async (post)=>{
+        const data = await likePost(post)
+        await handleFeed()
+        
+    }
+
+     const handleUnLike = async (post)=>{
+        const data = await unLikePost(post)
+        await handleFeed()
+    }
+
     useEffect(() => {
       handleFeed()
     }, [])
     
-    return {loading,feed,post,handleFeed,handleCreatePost}
+    return {loading,feed,post,handleFeed,handleCreatePost,handleLike,handleUnLike}
 }
 

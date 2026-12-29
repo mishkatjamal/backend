@@ -3,7 +3,7 @@ import "../post.scss"
 import "remixicon/fonts/remixicon.css";
 
 
-const Post = ({user,post}) => {
+const Post = ({user,post,loading,handleLike,handleUnLike}) => {
    
   return (
       <div className="post-card">
@@ -38,9 +38,11 @@ const Post = ({user,post}) => {
       <div className="post-actions">
 
         <div className="left-actions">
-          <button aria-label="Like">
-           
+          <button  onClick={()=>{post.isLiked?handleUnLike(post._id):handleLike(post._id)}}
+          aria-label="Like">
+          
             {post.isLiked?<i className="ri-heart-fill" id='liked'></i>: <i className="ri-heart-line"></i>}
+            
           </button>
 
           <button aria-label="Comment">

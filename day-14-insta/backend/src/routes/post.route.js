@@ -28,6 +28,8 @@ postRouter.get("/detail/:postId",authMiddleware,postController.getPostDetailCont
 @description like a post
  */
 postRouter.post("/like/:postId",authMiddleware,postController.likePostController)
+/* unlike  */
+postRouter.post("/unlike/:postId",authMiddleware,postController.unLikePostController)
 
 /* @routes /api/post/feed 
 @description to get all post
