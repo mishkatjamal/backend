@@ -5,8 +5,8 @@ const followModel = require("../models/follow.model")
 POST /api/user/follow/:username [protected]
  */
 async function followUserController(req,res){
-    const followeeUsername = req.user.username
-    const followerUsername = req.params.username
+    const followeeUsername = req.params.username
+    const followerUsername = req.user.username
 
     /* 
     @check is user exist which you want to follow
@@ -154,8 +154,54 @@ async function respondToRequest(req,res){
 }
 
 
+/* all followers jisse main follow karta hu  */
+async function getAllFollowers(req,res){
+    const user = req.user.username
+    
+    const followers = await followModel.find({
+        follower:user,
+        status:"accepted"
+    })
+    
+    const username = followers.map(i=>i.followee)
+
+     const following = await userModel.find({
+        username: { $in: username }
+    }).select("username bio profileImage")
+
+    res.status(200).json({
+        message:"all follwer fetch succussfully",
+        count:following.length,
+        following
+    })
+}
+
+/* all following jo mujhe follow kar te hai  */
+async function getAllFollowing(req,res){
+    const records = await followModel.find({
+        followee: req.user.username,   // followee = main
+        status: "accepted"
+    })
+
+    const usernames = records.map(r => r.follower)
+
+    const following = await userModel.find({
+        username: { $in: usernames }
+    }).select("username bio profileImage")
+    
+
+    res.status(200).json({
+        message:"all following successfully",
+        following,
+        count:following.length
+    })
+}
+
+
 module.exports = {
     followUserController,
     unfollowUserController,
-    respondToRequest
+    respondToRequest,
+    getAllFollowers,
+    getAllFollowing
 }

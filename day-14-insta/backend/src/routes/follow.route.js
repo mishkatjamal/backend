@@ -19,4 +19,10 @@ followRouter.post("/unfollow/:username",identifyUser,followController.unfollowUs
  */
 followRouter.patch("/follow/request/:username",identifyUser,followController.respondToRequest)
 
+
+/* get follower  */
+followRouter.get("/followers",identifyUser,followController.getAllFollowers)
+followRouter.get("/following",identifyUser,followController.getAllFollowing)
+
+
 module.exports = followRouter
