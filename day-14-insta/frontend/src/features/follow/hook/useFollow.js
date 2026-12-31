@@ -10,7 +10,7 @@ export const useFollow =()=>{
     const handleFollowers = async()=>{
        try {
         const data = await getFollowers()
-        setfollowers(data.following)
+        setfollowers(data.followers)
     } catch (err) {
         console.log("API error:", err.response?.status, err.response?.data || err.message)
     }
@@ -19,7 +19,7 @@ export const useFollow =()=>{
     const handleFollowing =async()=>{
         try {
         const data = await getFollowing()
-        setfollowing(data.followers)
+        setfollowing(data.following)
     } catch (err) {
         console.log("API error:", err.response?.status, err.response?.data || err.message)
     }

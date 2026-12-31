@@ -155,46 +155,24 @@ async function respondToRequest(req,res){
 
 
 /* all followers jisse main follow karta hu  */
-async function getAllFollowers(req,res){
-    const user = req.user.username
-    
-    const followers = await followModel.find({
-        follower:user,
-        status:"accepted"
-    })
-    
-    const username = followers.map(i=>i.followee)
+// jo mujhe follow karte hain
+async function getAllFollowers(req, res) {
+    const records = await followModel.find({ followee: req.user.username, status: "accepted" })
+    const usernames = records.map(r => r.follower)
+    const followers = await userModel.find({ username: { $in: usernames } })
+        .select("username bio profileImage")
 
-     const following = await userModel.find({
-        username: { $in: username }
-    }).select("username bio profileImage")
-
-    res.status(200).json({
-        message:"all follwer fetch succussfully",
-        count:following.length,
-        following
-    })
+    res.status(200).json({ followers, count: followers.length })
 }
 
-/* all following jo mujhe follow kar te hai  */
-async function getAllFollowing(req,res){
-    const records = await followModel.find({
-        followee: req.user.username,   // followee = main
-        status: "accepted"
-    })
+// jinhe main follow karta hoon
+async function getAllFollowing(req, res) {
+    const records = await followModel.find({ follower: req.user.username, status: "accepted" })
+    const usernames = records.map(r => r.followee)
+    const following = await userModel.find({ username: { $in: usernames } })
+        .select("username bio profileImage")
 
-    const usernames = records.map(r => r.follower)
-
-    const following = await userModel.find({
-        username: { $in: usernames }
-    }).select("username bio profileImage")
-    
-
-    res.status(200).json({
-        message:"all following successfully",
-        following,
-        count:following.length
-    })
+    res.status(200).json({ following, count: following.length })
 }
 
 
